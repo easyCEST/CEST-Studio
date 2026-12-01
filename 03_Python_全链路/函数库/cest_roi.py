@@ -427,7 +427,7 @@ def _plot(png, w, WTRIM, FIT, LD, N, dpi=150, ZTRIM=None):
     ax1.set_xlabel('频偏 (ppm)')
     ax1.set_ylabel('归一化 Z（0–1）')
     ax1.set_title('ROI Z 谱 + 洛伦兹拟合曲线')
-    ax1.set_xlim(float(w.min()), float(w.max()))
+    ax1.set_xlim(float(w.max()), float(w.min()))   # CEST 标准：横轴 +ppm → -ppm（左高右低）
     ax1.grid(alpha=0.3)
     ax1.legend(fontsize=9)
     ax2.axhline(0, color='#888', lw=0.8, ls='--')

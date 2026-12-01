@@ -513,6 +513,7 @@ class CompareModule(Module):
         ax1.set_xlabel('频偏 (ppm)')
         ax1.set_ylabel('归一化 Z（裁剪后 0–1）')
         ax1.set_title(f'ROI{k}  Z 谱对比（slice {lay}）')
+        ax1.set_xlim(float(np.max(cur[a]['off'])), float(np.min(cur[a]['off'])))  # CEST 标准：+ppm → -ppm
         ax1.grid(alpha=0.3)
         ax1.legend(fontsize=9)
 
@@ -520,6 +521,7 @@ class CompareModule(Module):
         ax2.set_xlabel('频偏 (ppm)')
         ax2.set_ylabel('LD = 拟合 − Z（残差）')
         ax2.set_title(f'ROI{k}  LD 残差对比')
+        ax2.set_xlim(float(np.max(cur[a]['off'])), float(np.min(cur[a]['off'])))  # CEST 标准：+ppm → -ppm
         ax2.grid(alpha=0.3)
         ax2.legend(fontsize=9)
 
